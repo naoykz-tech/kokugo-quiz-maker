@@ -1,0 +1,63 @@
+services:
+  # Apache: 画面（frontend/dist）の配信と、/api を PHP-FPM へ中継
+  web:
+    build: ./docker/apache
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    volumes:
+      - ./frontend/dist:/var/www/frontend/dist:ro
+    depends_on:
+      - php
+
+  # PHP-FPM 8.5: Laravel を実行
+  php:
+    build: ./docker/php
+    volumes:
+      - ./backend:/var/www/backend
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-kokugo_quiz}
+      DB_USERNAME: ${DB_USERNAME:-kokugo}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD をルートの .env に設定してください}
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  # MySQL 8.0
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-kokugo_quiz}
+      MYSQL_USER: ${DB_USERNAME:-kokugo}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD をルートの .env に設定してください}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD をルートの .env に設定してください}
+      TZ: Asia/Tokyo
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "${DB_FORWARD_PORT:-33060}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Node.js: フロントエンドの開発サーバー（Rspack）
+  node:
+    image: node:22
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    environment:
+      API_PROXY_TARGET: http://web
+    command: sh -c "npm ci && npm run dev"
+    ports:
+      - "5173:5173"
+    depends_on:
+      - web
+
+volumes:
+  mysql-data:

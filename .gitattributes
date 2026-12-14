@@ -1,0 +1,5 @@
+# Windows でも改行を LF にそろえる（Docker 内のスクリプトが動かなくなるのを防ぐ）
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary

@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 印刷用の縦書きレイアウトの土台（印刷プレビュー画面で使う） */
+@layer components {
+  .vertical-paper {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    @apply font-mincho;
+  }
+}
+
+@media print {
+  @page {
+    size: B4 landscape;
+    margin: 12mm;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
