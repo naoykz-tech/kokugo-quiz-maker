@@ -325,7 +325,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
 
 登録されたルートは、次のコマンドで確認できます。`units` の行が5つ出れば OK です。
 
-```powershell
+```bash
 docker compose exec php php artisan route:list --path=api
 ```
 
@@ -405,7 +405,7 @@ final class UnitApiTest extends TestCase
 
 ## 動作確認
 
-```powershell
+```bash
 docker compose exec php composer test
 docker compose exec php composer analyse
 docker compose exec php composer lint

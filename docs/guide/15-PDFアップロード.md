@@ -299,7 +299,7 @@ final class UnitApiTest extends TestCase
 
 💡 `Storage::fake('local')` を使うと、テストのときは本物のフォルダではなく、仮の場所に保存されます。
 
-```powershell
+```bash
 docker compose exec php composer test
 ```
 
@@ -603,7 +603,7 @@ function ExistingUnit({ unitId }: { unitId: number }) {
 4. PDF 以外（例：.txt や画像）を選ぶと、エラーが出て追加されない
 5. 「削除」で一覧から消える
 
-```powershell
+```bash
 docker compose exec php composer analyse
 docker compose exec php composer lint
 docker compose exec node npm run typecheck

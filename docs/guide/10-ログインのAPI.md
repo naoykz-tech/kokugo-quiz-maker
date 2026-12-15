@@ -318,13 +318,13 @@ final class AuthApiTest extends TestCase
 
 1. テストを動かします。`Tests: ... passed` と出て、赤い `FAILED` がなければ OK です。
 
-    ```powershell
+    ```bash
     docker compose exec php composer test
     ```
 
 2. 自分の教員アカウントを作ります。名前・メールアドレス・パスワードを聞かれるので、順に入力します（パスワードは画面に表示されません）。
 
-    ```powershell
+    ```bash
     docker compose exec php php artisan teacher:create
     ```
 
@@ -332,7 +332,7 @@ final class AuthApiTest extends TestCase
 
 3. 静的解析と書き方のチェックも通しておきます。
 
-    ```powershell
+    ```bash
     docker compose exec php composer analyse
     docker compose exec php composer lint
     ```
