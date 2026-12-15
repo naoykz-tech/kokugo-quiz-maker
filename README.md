@@ -9,6 +9,8 @@
 
 要件の詳細は [docs/requirements.md](docs/requirements.md)、技術構成と開発方針は [docs/tech-stack.md](docs/tech-stack.md) を参照してください。
 
+**これから開発を進める人は、[docs/guide/（作業手順書）](docs/guide/README.md) から始めてください。** 初心者向けに、1つ30分〜1時間の作業に分けてあります。
+
 ## 現在の状態
 
 要件定義書の「開発ステップ」の 1（開発環境）まで完了しています。
@@ -19,7 +21,7 @@
 | DB 設計（単元・資料・新出漢字・テスト・形式別設定・問題・AI依頼） | マイグレーションとモデルまで済 |
 | API | `GET /api/health`、`GET /api/question-types` |
 | 画面 | 出題設定（形式ごとの問題数・配点と合計点）の試作のみ |
-| ログイン、単元管理、問題の編集、印刷、AI の指示文・取り込み | これから |
+| ログイン、単元管理、問題の編集、印刷、AI の指示文・取り込み | これから（[作業手順書](docs/guide/README.md) に沿って進める） |
 
 ## 技術構成
 
@@ -46,7 +48,7 @@
 │       ├── lib/api.ts    Axios の設定
 │       └── types/
 ├── docker/           Apache と PHP-FPM の Dockerfile・設定
-├── docs/             要件定義書・技術スタック
+├── docs/             要件定義書・技術スタック・作業手順書（guide/）
 └── docker-compose.yml
 ```
 
