@@ -339,13 +339,11 @@ final class AuthApiTest extends TestCase
 
 ## コミット
 
-```powershell
-git add .
-git commit -m "ログインAPIと教員アカウント作成コマンドを追加"
-git push -u origin 10-login-api
-```
+GitHub Desktop で次の3つを行います（くわしくは [02](02-作業の基本の流れ.md) の 5〜7）。
 
-プルリクエストを作り、CI が緑になったらマージします（[02](02-作業の基本の流れ.md) の7）。
+1. 左下の「Summary」に `ログインAPIと教員アカウント作成コマンドを追加` と書き、「Commit to 10-login-api」を押す
+2. 上の「Publish branch」（2回目からは「Push origin」）を押す
+3. 「Create Pull Request」でプルリクエストを作り、CI が緑になったらマージする
 
 ## つまずいたら
 

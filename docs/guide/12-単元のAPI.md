@@ -415,11 +415,11 @@ docker compose exec php composer lint
 
 ## コミット
 
-```powershell
-git add .
-git commit -m "単元のAPIを追加"
-git push -u origin 12-unit-api
-```
+GitHub Desktop で次の3つを行います（くわしくは [02](02-作業の基本の流れ.md) の 5〜7）。
+
+1. 左下の「Summary」に `単元のAPIを追加` と書き、「Commit to 12-unit-api」を押す
+2. 上の「Publish branch」（2回目からは「Push origin」）を押す
+3. 「Create Pull Request」でプルリクエストを作り、CI が緑になったらマージする
 
 ## つまずいたら
 

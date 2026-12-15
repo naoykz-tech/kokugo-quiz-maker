@@ -59,14 +59,14 @@ Apache が `frontend/dist`（ビルド済みの画面）を配信し、`/api` �
 ### 必要なもの
 
 - Docker Desktop（Windows の場合は WSL 2 を有効にしたもの）
-- Git
+- GitHub Desktop（または Git）
 
 > 学校の管理端末では、Docker Desktop のインストールや WSL 2 の有効化に管理者権限が必要なことがあります。使えない場合は ICT 担当や管理者に相談してください。
 
 ### 初回のみ
 
 ```bash
-# 1. リポジトリを取得
+# 1. リポジトリを取得（GitHub Desktop の「File」→「Clone repository」でも可）
 git clone <このリポジトリの URL>
 cd kokugo-quiz-maker
 

@@ -612,11 +612,11 @@ docker compose exec node npm run lint
 
 ## コミット
 
-```powershell
-git add .
-git commit -m "本文PDF・標準問題PDFのアップロードを追加"
-git push -u origin 15-pdf-upload
-```
+GitHub Desktop で次の3つを行います（くわしくは [02](02-作業の基本の流れ.md) の 5〜7）。
+
+1. 左下の「Summary」に `本文PDF・標準問題PDFのアップロードを追加` と書き、「Commit to 15-pdf-upload」を押す
+2. 上の「Publish branch」（2回目からは「Push origin」）を押す
+3. 「Create Pull Request」でプルリクエストを作り、CI が緑になったらマージする
 
 🎉 ここまでで、開発ステップ2（ログインと単元管理）は完成です。次は [20 これからの作業](20-これからの作業.md) に進みます。
 
