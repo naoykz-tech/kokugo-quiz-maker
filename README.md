@@ -9,7 +9,7 @@
 
 要件の詳細は [docs/requirements.md](docs/requirements.md)、技術構成と開発方針は [docs/tech-stack.md](docs/tech-stack.md) を参照してください。
 
-**これから開発を進める人は、[docs/guide/（作業手順書）](docs/guide/README.md) から始めてください。** 初心者向けに、1つ30分〜1時間の作業に分けてあります。
+**これから開発を進める人は、[docs/guide/（作業手順書）](docs/guide/README.md) から始めてください。** 初心者向けに、1つ30分〜1時間の作業に分けてあります。 プログラミングがはじめての人は、[基礎の説明書](docs/guide/basics/README.md) から読むのがおすすめです。
 
 ## 現在の状態
 
