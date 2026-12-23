@@ -13,7 +13,14 @@
 
 ## 現在の状態
 
-要件定義書の「開発ステップ」の 1（開発環境）まで完了しています。
+**ログイン機能を開発中です。** 要件定義書の「開発ステップ」の 1（開発環境）まで完了し、いまはログインの API を作っています。
+
+書きかけのコードは、作業用のブランチ [`ログインのAPIを作る`](https://github.com/naoykz-tech/kokugo-quiz-maker/tree/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%AEAPI%E3%82%92%E4%BD%9C%E3%82%8B) にあります。完成したら `main` に取り込みます。
+
+- [AuthController.php](https://github.com/naoykz-tech/kokugo-quiz-maker/blob/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%AEAPI%E3%82%92%E4%BD%9C%E3%82%8B/backend/app/Http/Controllers/Api/AuthController.php)（ログイン・ログアウト・ログイン中の利用者の取得）
+- [LoginRequest.php](https://github.com/naoykz-tech/kokugo-quiz-maker/blob/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%AEAPI%E3%82%92%E4%BD%9C%E3%82%8B/backend/app/Http/Requests/LoginRequest.php)（入力の検証）
+- [UserResource.php](https://github.com/naoykz-tech/kokugo-quiz-maker/blob/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%AEAPI%E3%82%92%E4%BD%9C%E3%82%8B/backend/app/Http/Resources/UserResource.php)（返すデータの整形）
+- [routes/api.php](https://github.com/naoykz-tech/kokugo-quiz-maker/blob/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%AEAPI%E3%82%92%E4%BD%9C%E3%82%8B/backend/routes/api.php)（URL の割り当て）
 
 | 項目 | 状態 |
 | --- | --- |
@@ -21,7 +28,8 @@
 | DB 設計（単元・資料・新出漢字・テスト・形式別設定・問題・AI依頼） | マイグレーションとモデルまで済 |
 | API | `GET /api/health`、`GET /api/question-types` |
 | 画面 | 出題設定（形式ごとの問題数・配点と合計点）の試作のみ |
-| ログイン、単元管理、問題の編集、印刷、AI の指示文・取り込み | これから（[作業手順書](docs/guide/README.md) に沿って進める） |
+| ログイン | **開発中**（API の処理と URL の割り当てまで作成。テストと画面はこれから） |
+| 単元管理、問題の編集、印刷、AI の指示文・取り込み | これから（[作業手順書](docs/guide/README.md) に沿って進める） |
 
 ## 技術構成
 
