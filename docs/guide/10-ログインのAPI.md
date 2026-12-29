@@ -351,5 +351,7 @@ GitHub Desktop で次の3つを行います（くわしくは [02](02-作業の�
 | --- | --- |
 | `Class "App\Http\Requests\LoginRequest" not found` | ファイルの場所か名前が違います。`backend/app/Http/Requests/LoginRequest.php` になっているか確認します |
 | テストで `Session store not set on request` | 作業6の `phpunit.xml` の1行が足りていません |
+| テストで `No application encryption key has been specified.`（500 が返る） | `backend/.env` の `APP_KEY` が空です。`docker compose exec php php artisan key:generate` を打ってから、もう一度テストします |
+| `composer lint` で `expected "\n" but found "\r\n"` や `Expected 1 newline at end of file` | 新しく作ったファイルの改行です。`docker compose exec php composer lint:fix` で直ります |
 | `teacher:create` で「The email has already been taken.」 | そのメールアドレスはもう登録済みです |
 | `composer analyse` でエラー | エラーに出ている行番号のコードが、手順書と同じか見比べます |
