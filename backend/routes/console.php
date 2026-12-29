@@ -35,6 +35,7 @@ Artisan::command('teacher:create', function (): int {
 
 Artisan::command('app:check', function (): int {
     $problems = 0;
+    $warnings = 0;
 
     if (is_file(base_path('.env'))) {
         $this->info('[OK] .env があります');
@@ -62,6 +63,7 @@ Artisan::command('app:check', function (): int {
 
             if ($count === 0) {
                 $this->warn('[注意] 教員アカウントがありません → php artisan teacher:create');
+                $warnings++;
             }
         } else {
             $this->error('[NG] users テーブルがありません → php artisan migrate');
@@ -73,8 +75,14 @@ Artisan::command('app:check', function (): int {
         $problems++;
     }
 
-    if ($problems === 0) {
+    if ($problems === 0 && $warnings === 0) {
         $this->info('点検おわり：問題はありません。');
+
+        return 0;
+    }
+
+    if ($problems === 0) {
+        $this->info("点検おわり：止まるような問題はありません（注意 {$warnings} 件）。");
 
         return 0;
     }

@@ -245,6 +245,23 @@ Artisan::command('teacher:create', function (): int {
 
 💡 テストのときに「localhost からのアクセスは、画面からのログインとして扱う」という設定です。これがないと、ログインのテストが「Session store not set」というエラーで失敗します。
 
+さらに、データベースの3行に `force="true"` を足します（もともとある行を書き換えます）。
+
+```xml
+        <env name="DB_CONNECTION" value="sqlite" force="true"/>
+        <env name="DB_DATABASE" value=":memory:" force="true"/>
+        <env name="DB_URL" value="" force="true"/>
+```
+
+⚠️ これは**とても大事な設定**です。`docker-compose.yml` が php コンテナに `DB_CONNECTION: mysql` を渡しているため、`force="true"` がないと PHPUnit の設定が上書きされず、テストが**本物の MySQL** につながります。`AuthApiTest` は `use RefreshDatabase;`（テストのたびにまっさらに戻す）を使っているので、**本物のデータが消えます**。
+
+| | テストがつなぐ先 |
+| --- | --- |
+| `force="true"` なし | 本物の MySQL（データが消える） |
+| `force="true"` あり | メモリ上の仮データベース（本物は無事） |
+
+💡 見分け方：最初のテストに10秒以上かかっていたら、本物の MySQL にテーブルを作り直しています。メモリ上なら一瞬で終わります。
+
 ### 7. テストを書く
 
 **ファイル：`backend/tests/Feature/Api/AuthApiTest.php`**
@@ -351,6 +368,7 @@ GitHub Desktop で次の3つを行います（くわしくは [02](02-作業の�
 | --- | --- |
 | `Class "App\Http\Requests\LoginRequest" not found` | ファイルの場所か名前が違います。`backend/app/Http/Requests/LoginRequest.php` になっているか確認します |
 | テストで `Session store not set on request` | 作業6の `phpunit.xml` の1行が足りていません |
+| テストを動かすと、教員アカウントが消える | 作業6の `force="true"` が足りていません。テストが本物の MySQL につながっています |
 | テストで `No application encryption key has been specified.`（500 が返る） | `backend/.env` の `APP_KEY` が空です。`docker compose exec php php artisan key:generate` を打ってから、もう一度テストします |
 | `composer lint` で `expected "\n" but found "\r\n"` や `Expected 1 newline at end of file` | 新しく作ったファイルの改行です。`docker compose exec php composer lint:fix` で直ります |
 | `teacher:create` で「The email has already been taken.」 | そのメールアドレスはもう登録済みです |
