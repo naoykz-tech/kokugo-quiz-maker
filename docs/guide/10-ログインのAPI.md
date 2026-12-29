@@ -247,6 +247,39 @@ Artisan::command('teacher:create', function (): int {
 
 💡 テストのときに「localhost からのアクセスは、画面からのログインとして扱う」という設定です。これがないと、ログインのテストが「Session store not set」というエラーで失敗します。
 
+### テストが本物のデータベースを消さないようにする（重要）
+
+この部分は、雛形のときから入れてある仕掛けです。自分で書く必要はありませんが、**なぜあるのかを知っておいてください**。
+
+`docker-compose.yml` は、php コンテナに `DB_CONNECTION: mysql` を渡しています。この値は PHP からは `$_SERVER` に入り、**Laravel は `$_SERVER` を最初に読みます**。
+
+| 書く場所 | 入る場所 | 読まれる順番 |
+| --- | --- | --- |
+| `docker-compose.yml` の `environment:` | `$_SERVER` | **1番目** |
+| `phpunit.xml` の `<env ... force="true"/>` | `putenv` と `$_ENV` | 2番目以降 |
+
+つまり `phpunit.xml` に `force="true"` を付けても、コンテナ側が勝ってしまいます。そのままだとテストは**本物の MySQL** につながり、`use RefreshDatabase;`（テストのたびにまっさらに戻す機能）が**本物のデータを消します**。
+
+そこで `backend/tests/bootstrap.php` で、3か所すべてを書き換えています。
+
+```php
+foreach ($testDatabase as $name => $value) {
+    putenv("{$name}={$value}");
+    $_ENV[$name] = $value;
+    $_SERVER[$name] = $value;
+}
+```
+
+`phpunit.xml` の1行目のほうで、このファイルを読むように指定してあります。
+
+```xml
+bootstrap="tests/bootstrap.php"
+```
+
+💡 効いているかの確かめ方：`teacher:create` でアカウントを作り、`composer test` を動かしたあとに `composer check` で件数を見ます。**1 件のまま残っていれば**、テストは仮のデータベースを使えています。
+
+⚠️ 実行時間では判断できません。最初のテストに10秒以上かかるのは、Windows 側（`C:\dev\...`）のファイルを Docker から読むのが遅いためで、つなぎ先とは関係ありません。2つめ以降が速いのは、読みこみ済みだからです。
+
 ### 7. テストを書く
 
 **ファイル：`backend/tests/Feature/Api/AuthApiTest.php`**
@@ -353,5 +386,8 @@ GitHub Desktop で次の3つを行います（くわしくは [02](02-作業の�
 | --- | --- |
 | `Class "App\Http\Requests\LoginRequest" not found` | ファイルの場所か名前が違います。`backend/app/Http/Requests/LoginRequest.php` になっているか確認します |
 | テストで `Session store not set on request` | 作業6の `phpunit.xml` の1行が足りていません |
+| テストを動かすと、教員アカウントが消える | `backend/tests/bootstrap.php` がないか、`phpunit.xml` の `bootstrap=` がそれを指していません。テストが本物の MySQL につながっています |
+| テストで `No application encryption key has been specified.`（500 が返る） | `backend/.env` の `APP_KEY` が空です。`docker compose exec php php artisan key:generate` を打ってから、もう一度テストします |
+| `composer lint` で `expected "\n" but found "\r\n"` や `Expected 1 newline at end of file` | 新しく作ったファイルの改行です。`docker compose exec php composer lint:fix` で直ります |
 | `teacher:create` で「The email has already been taken.」 | そのメールアドレスはもう登録済みです |
 | `composer analyse` でエラー | エラーに出ている行番号のコードが、手順書と同じか見比べます |
