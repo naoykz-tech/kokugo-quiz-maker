@@ -43,6 +43,9 @@
             "@php artisan key:generate",
             "@php artisan migrate --force"
         ],
+        "check": [
+            "@php artisan app:check"
+        ],
         "test": [
             "@php artisan config:clear --ansi @no_additional_args",
             "@php artisan test"
